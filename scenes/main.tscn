@@ -1,0 +1,330 @@
+[gd_scene format=3 uid="uid://bkqh5y8r2xaxk"]
+
+[ext_resource type="Script" uid="uid://ckltq4whsbpbm" path="res://scripts/game_manager.gd" id="1_game_manager"]
+[ext_resource type="Texture2D" uid="uid://c4hbleja8jg3l" path="res://nobuttonpressed.svg" id="2_button_normal"]
+[ext_resource type="FontFile" uid="uid://8tqo261kkf5n" path="res://VT323.ttf" id="2_jyhfs"]
+[ext_resource type="Script" uid="uid://ybqqggpmxvi4" path="res://scripts/spooky_music.gd" id="4_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://ddun23itdajmi" path="res://IMG_20260830_195126.png" id="5_tbgi4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud"]
+bg_color = Color(0.08, 0.02, 0.02, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 0.05, 0.05, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_panel"]
+bg_color = Color(0.1, 0.05, 0.05, 0.95)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5, 0.1, 0.1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gameover"]
+bg_color = Color(0, 0, 0, 0.95)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.6, 0, 0, 1)
+
+[node name="GameManager" type="Control" unique_id=539007923]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_game_manager")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1000926479]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.01, 0.01, 1)
+
+[node name="DirtTexture" type="ColorRect" parent="." unique_id=1309108888]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.15, 0.1, 0.05, 0.15)
+
+[node name="Vignette" type="ColorRect" parent="." unique_id=1798233781]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="FlickerTimer" type="Timer" parent="." unique_id=1030736797]
+wait_time = 0.12
+autostart = true
+
+[node name="HUD" type="Panel" parent="." unique_id=565428421]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 90.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
+
+[node name="BloodStain1" type="ColorRect" parent="HUD" unique_id=1178530246]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -35.0
+offset_right = -20.0
+offset_bottom = 25.0
+grow_horizontal = 0
+grow_vertical = 2
+rotation = 0.349066
+color = Color(0.25, 0.02, 0.02, 0.4)
+
+[node name="BloodStain2" type="ColorRect" parent="HUD" unique_id=1139882229]
+layout_mode = 1
+offset_left = 50.0
+offset_top = 15.0
+offset_right = 110.0
+offset_bottom = 75.0
+rotation = -0.523599
+color = Color(0.2, 0.01, 0.01, 0.3)
+
+[node name="ScoreLabel" type="Label" parent="HUD" unique_id=950191213]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 25.0
+offset_top = -16.0
+offset_right = 200.0
+offset_bottom = 16.0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.8, 0.15, 0.15, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_fonts/font = ExtResource("2_jyhfs")
+theme_override_font_sizes/font_size = 26
+text = "Score: 0"
+
+[node name="LivesLabel" type="Label" parent="HUD" unique_id=174276232]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -85.0
+offset_top = 25.0
+offset_right = 85.0
+offset_bottom = 65.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.9, 0.1, 0.1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 4
+theme_override_fonts/font = ExtResource("2_jyhfs")
+theme_override_font_sizes/font_size = 32
+text = "♥♥♥"
+horizontal_alignment = 1
+
+[node name="TimerLabel" type="Label" parent="HUD" unique_id=1067360487]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -190.0
+offset_top = -16.0
+offset_right = -25.0
+offset_bottom = 16.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.85, 0.2, 0.1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_fonts/font = ExtResource("2_jyhfs")
+theme_override_font_sizes/font_size = 28
+text = "Time: 30"
+horizontal_alignment = 2
+
+[node name="TitleLabel" type="Label" parent="." unique_id=1962359616]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -250.0
+offset_top = 110.0
+offset_right = 250.0
+offset_bottom = 160.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.7, 0.05, 0.05, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_fonts/font = ExtResource("2_jyhfs")
+theme_override_font_sizes/font_size = 40
+text = "TRUST NO ONE"
+horizontal_alignment = 1
+
+[node name="PassengerContainer" type="Node2D" parent="." unique_id=1750742797]
+position = Vector2(576, 420)
+
+[node name="SpotlightEffect" type="ColorRect" parent="." unique_id=1465683828]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -50.0
+offset_right = 300.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.9, 0.6, 0.08)
+
+[node name="ButtonPanel" type="Panel" parent="." unique_id=627256720]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -130.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_button_panel")
+
+[node name="ButtonBox" type="TextureRect" parent="ButtonPanel" unique_id=1074728763]
+layout_mode = 1
+offset_left = 20.0
+offset_top = -330.0
+offset_right = 220.0
+offset_bottom = -20.0
+texture = ExtResource("2_button_normal")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AdmitButton" type="Button" parent="ButtonPanel/ButtonBox" unique_id=1127982650]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.22
+offset_left = 10.0
+offset_top = 5.0
+offset_right = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="RejectButton" type="Button" parent="ButtonPanel/ButtonBox" unique_id=1533272970]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.22
+anchor_right = 1.0
+anchor_bottom = 0.45
+offset_left = 10.0
+offset_right = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="FeedbackLabel" type="Label" parent="." unique_id=986542931]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -350.0
+offset_top = 230.0
+offset_right = 350.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 4
+theme_override_fonts/font = ExtResource("2_jyhfs")
+theme_override_font_sizes/font_size = 32
+text = "CORRECT!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameOverPanel" type="Panel" parent="." unique_id=1949663776]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -200.0
+offset_right = 300.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gameover")
+
+[node name="FinalScoreLabel" type="Label" parent="GameOverPanel" unique_id=291298120]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -100.0
+offset_right = 250.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.9, 0.1, 0.1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_fonts/font = ExtResource("2_jyhfs")
+theme_override_font_sizes/font_size = 36
+text = "THEY GOT IN...
+Final Score: 0
+Survivors: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpookyMusic" type="Node" parent="." unique_id=1978606601]
+script = ExtResource("4_tbgi4")
+
+[node name="EmployeeRef" type="TextureRect" parent="." unique_id=720271418]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -180.0
+offset_top = -150.0
+offset_right = -10.0
+offset_bottom = -10.0
+mouse_filter = 2
+texture = ExtResource("5_tbgi4")
+expand_mode = 1
+stretch_mode = 5

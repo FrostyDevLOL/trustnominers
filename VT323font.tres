@@ -1,0 +1,7 @@
+[gd_resource type="FontVariation" format=3]
+
+[resource]
+base_font = null
+variation_embolden = 0.0
+variation_transform = Transform2D(1, 0, 0, 1, 0, 0)
+opentype_feature_overrides = {}

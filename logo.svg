@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="500" viewBox="0 0 630 500">
+  <defs>
+    <style>
+      @font-face {
+        font-family: "VT323";
+        src: url("VT323.ttf");
+      }
+      text { font-family: "VT323", monospace; }
+    </style>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050101"/>
+      <stop offset="0.55" stop-color="#180302"/>
+      <stop offset="1" stop-color="#3a0604"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.48" r="0.5">
+      <stop offset="0" stop-color="#8a1e0a" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vgT" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="faceShade" cx="0.5" cy="0.65" r="0.55">
+      <stop offset="0.4" stop-color="#c8b79c" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#c8b79c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="630" height="500" fill="url(#bg)"/>
+  <rect width="630" height="500" fill="url(#glow)"/>
+
+  <!-- Hardhat dome -->
+  <path d="M257 140 A58 32 0 0 1 373 140 Z" fill="#d8a53a" stroke="#7c5a16" stroke-width="2"/>
+  <!-- Hardhat brim -->
+  <rect x="250" y="140" width="130" height="16" rx="6" fill="#c18d2b"/>
+  <!-- Headlamp -->
+  <circle cx="313" cy="119" r="10" fill="#fff4c0"/>
+  <circle cx="314" cy="119" r="5" fill="#ffffff"/>
+
+  <!-- Face -->
+  <ellipse cx="315" cy="192" rx="53" ry="50" fill="#d6c8b2" stroke="#4a3a28" stroke-width="2"/>
+  <ellipse cx="315" cy="212" rx="48" ry="32" fill="url(#faceShade)"/>
+
+  <!-- Eyes -->
+  <ellipse cx="299" cy="186" rx="5.5" ry="7.5" fill="#140804"/>
+  <ellipse cx="331" cy="186" rx="5.5" ry="7.5" fill="#140804"/>
+  <circle cx="301" cy="186" r="2" fill="#9fb6c9"/>
+  <circle cx="333" cy="186" r="2" fill="#9fb6c9"/>
+
+  <!-- Mouth -->
+  <line x1="305" y1="222" x2="325" y2="222" stroke="#4a2a1c" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Title -->
+  <text x="315" y="337" font-size="92" text-anchor="middle" fill="#400505">TRUST NO ONE</text>
+  <text x="315" y="330" font-size="92" text-anchor="middle" fill="#efe5d6">TRUST NO ONE</text>
+
+  <!-- Underline -->
+  <line x1="200" y1="348" x2="430" y2="348" stroke="#7c0f0f" stroke-width="3"/>
+  <line x1="220" y1="355" x2="410" y2="355" stroke="#7c0f0f" stroke-width="1" opacity="0.5"/>
+
+  <!-- Tagline -->
+  <text x="315" y="404" font-size="30" text-anchor="middle" fill="#c01414">ADMIT the miners · REJECT the impostors</text>
+
+  <!-- Vignette -->
+  <rect x="0" y="0" width="630" height="16" fill="url(#vgT)"/>
+  <rect x="0" y="484" width="630" height="16" fill="#000" opacity="0.45"/>
+  <rect x="0" y="0" width="14" height="500" fill="url(#vgT)"/>
+  <rect x="616" y="0" width="14" height="500" fill="#000" opacity="0.45"/>
+</svg>
